@@ -512,7 +512,7 @@ export function LandingPage() {
                 Accommodations
               </p>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-6">
-                Stay
+                Luxury Stay
               </h2>
               <div className="w-16 h-1 bg-accent mx-auto mb-8" />
               <p className="text-gray-700 font-light text-lg sm:text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto">

@@ -238,7 +238,7 @@ export function Home() {
             <div className="flex-1 max-w-xl">
               <FadeIn delay={0.2} direction="left">
                 <div className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-full text-xs tracking-widest uppercase font-semibold text-accent mb-6 inline-block">Accommodations</div>
-                <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-6">Stay</h2>
+                <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-6">Luxury Stay</h2>
                 <p className="text-gray-600 font-light text-lg leading-relaxed mb-8">
                   Little affair is a family run boutique Jungle Lodge with 6 luxury stone villas, inspired by its natural surroundings and is an eco-friendly marvel of note.
                 </p>

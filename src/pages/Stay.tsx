@@ -550,7 +550,7 @@ export function Stay() {
                   <Home className="w-4 h-4" /> Accommodations
                 </div>
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-gray-900 mb-8 leading-tight tracking-tight">
-                  <span className="italic text-accent">Stay</span> at Little Affair
+                  <span className="italic text-accent">Luxury Stay</span> at Little Affair
                 </h1>
               </FadeIn>
             </div>
