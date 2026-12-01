@@ -8,6 +8,7 @@ interface SEOProps {
   ogImage?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, any> | Record<string, any>[];
+  noindex?: boolean;
 }
 
 const DOMAIN = 'https://www.littleaffairsariska.com';
@@ -21,6 +22,7 @@ export function SEO({
   ogImage = DEFAULT_IMAGE,
   ogType = 'website',
   jsonLd,
+  noindex = false,
 }: SEOProps) {
   const fullTitle = title.includes('Little Affair') ? title : `${title} | Little Affair Sariska`;
   const canonicalUrl = `${DOMAIN}${path.startsWith('/') ? path : `/${path}`}`;
@@ -54,7 +56,10 @@ export function SEO({
     // Standard meta tags
     updateMeta('meta[name="description"]', 'name', 'description', description);
     updateMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
-    updateMeta('meta[name="robots"]', 'name', 'robots', 'index, follow');
+    
+    const robotsDirective = noindex ? 'noindex, nofollow' : 'index, follow';
+    updateMeta('meta[name="robots"]', 'name', 'robots', robotsDirective);
+    updateMeta('meta[name="googlebot"]', 'name', 'googlebot', robotsDirective);
 
     // Canonical link
     updateLink('canonical', canonicalUrl);
@@ -88,7 +93,13 @@ export function SEO({
       scriptTag.remove();
     }
 
-  }, [fullTitle, description, keywords, canonicalUrl, ogImage, ogType, jsonLd]);
+    return () => {
+      if (noindex) {
+        updateMeta('meta[name="robots"]', 'name', 'robots', 'index, follow');
+        updateMeta('meta[name="googlebot"]', 'name', 'googlebot', 'index, follow');
+      }
+    };
+  }, [fullTitle, description, keywords, canonicalUrl, ogImage, ogType, jsonLd, noindex]);
 
   return null;
 }

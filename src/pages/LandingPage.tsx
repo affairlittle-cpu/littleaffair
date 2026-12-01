@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -10,10 +10,12 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ZoomIn,
   Compass,
   Coffee,
   Palmtree,
+  Map,
   Loader2,
   Images
 } from 'lucide-react';
@@ -55,12 +57,12 @@ function FadeIn({
 const recreationItems = [
   {
     title: 'Swimming Pool',
-    coverImage: '/landing/recreation/pool/3.jpg',
+    coverImage: '/recreation/AM1_2229.jpg',
     images: [
-      '/landing/recreation/pool/3.jpg',
+      '/recreation/AM1_2229.jpg',
+      '/landing/recreation/pool/1.jpg',
       '/landing/recreation/pool/2.jpg',
-      '/landing/recreation/pool/4.jpg',
-      '/landing/recreation/pool/5.jpg'
+      '/landing/recreation/pool/4.jpg'
     ]
   },
   {
@@ -102,29 +104,87 @@ const recreationItems = [
       '/landing/recreation/kids/3.jpg',
       '/recreation/AM1_2302-HDR.jpg'
     ]
+  },
+  {
+    title: 'Bonfire',
+    coverImage: '/experiences/bush-farm-dinner-1.jpg',
+    images: [
+      '/experiences/bush-farm-dinner-1.jpg',
+      '/gallery/IMG_7767.jpg',
+      '/experiences/bush-farm-dinner-2.jpg',
+      '/experiences/bush-farm-dinner-3.jpg'
+    ]
   }
 ];
 
-const diningItems = [
+const galleryItems = [
   {
-    title: 'Dining',
-    image: '/landing/dining/dining.jpg'
+    title: 'Refreshing Swimming Pool',
+    category: 'Swimming Pool',
+    subtitle: 'Dive into serenity in our crystal-blue swimming pool framed by heritage stone arches and Aravalli hills.',
+    image: '/recreation/AM1_2229.jpg'
   },
   {
-    title: 'Courtyard Dining',
-    image: '/gallery/IMG_7782.jpg'
+    title: 'Sariska Jungle Safari',
+    category: 'Gypsy Safari',
+    subtitle: 'Guests embarking on an exhilarating open 4x4 Gypsy safari tracking wildlife across Sariska.',
+    image: '/gallery/IMG_7807.jpg'
   },
   {
-    title: 'Rooftop Dining',
-    image: '/landing/dining/rooftop-dining.jpg'
+    title: 'Lakeside High Tea',
+    category: 'High Tea Experience',
+    subtitle: 'Guests enjoying fresh tea, savoury delicacies, and personal hospitality beside peaceful waters.',
+    image: '/gallery/IMG_7762.jpg'
+  },
+  {
+    title: 'Romantic Starlit Night Dinner Setup',
+    category: 'Night Dinner Setup',
+    subtitle: 'Enchanting candlelit private dinner setup in the wilderness illuminated by lanterns and fairy lights.',
+    image: '/gallery/IMG_7771.jpg'
+  },
+  {
+    title: 'Luxury Stone Villa Room & Morning Tea',
+    category: 'Room Ambiance',
+    subtitle: 'Relaxing inside handcrafted stone villas with morning tea, quiet comfort, and plush bedding.',
+    image: '/gallery/IMG_7775.jpg'
+  },
+  {
+    title: 'Special Sunset Setup on the Rocks',
+    category: 'Boulders Experience',
+    subtitle: 'Guests soaking in golden sunset vistas from private floor cushions atop ancient granite rocks.',
+    image: '/gallery/IMG_7765.jpg'
+  },
+  {
+    title: 'Safari Trail High Tea by the Gypsy',
+    category: 'Safari & High Tea',
+    subtitle: 'Guests enjoying high tea picnic treats right beside the 4x4 Gypsy along scenic mountain trails.',
+    image: '/gallery/IMG_7806.jpg'
+  },
+  {
+    title: 'Quiet Poolside Reading & Leisure',
+    category: 'Poolside Leisure',
+    subtitle: 'Serene moments dipped in calmness beside private waters surrounded by birdsong and greenery.',
+    image: '/gallery/IMG_7759.jpg'
+  },
+  {
+    title: 'Under-the-Stars Cinema & Dinner Setup',
+    category: 'Night Dining & Cinema',
+    subtitle: 'Open-air movie screening under starlit skies paired with ambient dinner table arrangements.',
+    image: '/gallery/IMG_7769.jpg'
+  },
+  {
+    title: 'Handcrafted Stone Villa Master Bedroom',
+    category: 'Villa Accommodations',
+    subtitle: 'Spacious boutique stone interiors, rustic wooden beams, and panoramic mountain window bay.',
+    image: '/stay/indoor/AM1_2243-HDR.jpg'
   }
 ];
 
 const experiencesList = [
   {
-    title: 'Sariska Tiger Safari',
+    title: 'Sariska Jungle Safari',
     slug: 'sariska-jungle-safari',
-    image: '/landing/safari/2.jpg',
+    image: '/gallery/IMG_7807.jpg',
     icon: Compass,
     description:
       'Travel in the back of a covered, open-air safari truck/jeep, with an expert guide and venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!'
@@ -160,6 +220,14 @@ const experiencesList = [
     icon: Compass,
     description:
       'At our wilderness lodge, we take immense pleasure in crafting tailor-made and unforgettable experiences for our guests to celebrate their special occasion.'
+  },
+  {
+    title: 'Nature/Village Walk',
+    slug: 'nature-village-walk',
+    image: '/experiences/nature-village-walk-1.jpg',
+    icon: Map,
+    description:
+      'Explore the wilderness with our team and peek into the unseen wildlife and adventures of the forest. Mingle with the locals, get to know in-depth about the local flora and fauna!'
   }
 ];
 
@@ -196,61 +264,6 @@ const googleReviews = [
     tripType: 'Holiday · Family',
     ratings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
     highlights: 'Luxury · Great view · Quiet'
-  },
-  {
-    name: 'Diya Marwah',
-    date: '7 months ago on Google',
-    score: '5/5',
-    avatar: 'D',
-    avatarBg: 'bg-purple-700 text-white',
-    text: 'Had a great stay at Little Affairs Resort, Sariska with my family. We were a group of 17 people and the overall experience was wonderful. The rooms and the entire environment of the resort were very nice and well maintained. The staff was super friendly and always ready to help. Everything was clean and well managed, and we didn’t face any issues during our stay. We also celebrated Holi there and the arrangements were excellent. 100% recommended for a relaxing family trip!',
-    tripType: 'Holiday · Family',
-    ratings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
-    highlights: 'Great view · Quiet · Child-friendly · Great value'
-  },
-  {
-    name: 'Virien',
-    date: '10 months ago on Google',
-    score: '5/5',
-    avatar: 'V',
-    avatarBg: 'bg-teal-700 text-white',
-    text: 'Our stay at Little Affair was small but one of the memorable trips for us. It was the first time we took a chance on taking our senior dog on his first journey. We were sceptic but the place and the people here were amazing. The rooms are nice and airy and well thought out and the staff is so helpful and polite. Already planning our next visit.',
-    tripType: 'Holiday · Couple',
-    ratings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
-    highlights: 'Luxury · Great view · Romantic · Quiet'
-  },
-  {
-    name: 'abhishek mittal',
-    date: '2 months ago on Google',
-    score: '5/5',
-    avatar: 'a',
-    avatarBg: 'bg-fuchsia-800 text-white',
-    text: 'Nice boutique property with only 6 cottages — very peaceful and relaxing for a weekend getaway with parents. We were the only guests as it was off-season. Big, clean rooms, good food and very friendly staff. Overall a pleasant stay!',
-    tripType: 'Holiday · Family',
-    ratings: 'Rooms 5.0 · Service 5.0 · Location 4.0',
-    highlights: 'Quiet'
-  },
-  {
-    name: 'Karn Pratap Khuteta',
-    date: '2 months ago on Google',
-    score: '5/5',
-    avatar: 'KP',
-    avatarBg: 'bg-stone-700 text-white',
-    text: 'Located in Sariska, very very close to delhi and jaipur it’s really one of the best stays that we have been to India. The pool was fabulous. Cleanliness was top notch. Special mention about the owner, Mr. Nimit whose hospitality and warmth made our stay memorable.',
-    tripType: 'Holiday · Friends',
-    ratings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
-    highlights: 'Luxury · Pool · Hospitality'
-  },
-  {
-    name: '136jackieh',
-    date: '8 months ago on Tripadvisor',
-    score: '5/5',
-    avatar: 'J',
-    avatarBg: 'bg-green-700 text-white',
-    text: 'I very much enjoyed my stay, we found Little Affair 10minutes down a well posted track. There was a warm welcome and very attentive staff. The manager arranged everything very well. It is a tranquil hidden spot. I stayed for two nights and would have been happy to rest for longer.',
-    tripType: 'Holiday · Tranquil Escape',
-    ratings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
-    highlights: 'Tranquil · Attentive Staff'
   }
 ];
 
@@ -273,6 +286,33 @@ const getNextDayString = (dateStr: string) => {
   return `${year}-${month}-${day}`;
 };
 
+const faqs = [
+  {
+    question: 'What makes Little Affair a good hotel in Sariska for a relaxing getaway?',
+    answer: "Little Affair offers a peaceful stay surrounded by nature, with comfortable stone villas and cottages, private outdoor spaces and a relaxing atmosphere. It's a lovely choice for guests looking to unwind in Sariska."
+  },
+  {
+    question: 'What types of accommodation are available at Little Affair?',
+    answer: 'You can choose from beautifully designed stone villas and cottages. Depending on your preference, selected stay options include private sit-outs, terraces and plunge pools for added comfort and privacy.'
+  },
+  {
+    question: 'Does Little Affair offer a private swimming pool?',
+    answer: 'Yes, Little Affair offers pool facilities for guests to relax and enjoy their stay. Selected villas and cottages also feature private plunge pools. Please check availability while booking.'
+  },
+  {
+    question: 'Is Little Affair suitable for a family holiday in Sariska?',
+    answer: 'Yes, Little Affair can be a comfortable choice for a family getaway. Its peaceful surroundings and private accommodation options make it a nice place to spend quality time together. Please confirm room occupancy before booking.'
+  },
+  {
+    question: 'Can I stay at Little Affair while visiting Sariska Tiger Reserve?',
+    answer: 'Yes, Little Affair is located in the Sariska region and can be considered for a nature-focused getaway while exploring Sariska Tiger Reserve. Please check the travel distance and safari arrangements with the property before your visit.'
+  },
+  {
+    question: 'How can I book a room at Little Affair, a luxury resort in Sariska?',
+    answer: 'You can contact Little Affair through the website, phone or WhatsApp to check room availability, pricing and booking options. Share your travel dates and number of guests to get assistance with your stay.'
+  }
+];
+
 export function LandingPage() {
   const navigate = useNavigate();
   const [activeAmenityLightbox, setActiveAmenityLightbox] = useState<{
@@ -280,6 +320,48 @@ export function LandingPage() {
     imageIndex: number;
   } | null>(null);
   const [thaliLightboxOpen, setThaliLightboxOpen] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
+  const [isGalleryHovered, setIsGalleryHovered] = useState(false);
+  const [visibleCards, setVisibleCards] = useState(2);
+  const [activeGalleryModalImage, setActiveGalleryModalImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const updateVisible = () => {
+      if (typeof window !== 'undefined') {
+        if (window.innerWidth < 768) {
+          setVisibleCards(1);
+        } else {
+          setVisibleCards(2);
+        }
+      }
+    };
+    updateVisible();
+    window.addEventListener('resize', updateVisible);
+    return () => window.removeEventListener('resize', updateVisible);
+  }, []);
+
+  const maxGalleryIndex = Math.max(0, galleryItems.length - visibleCards);
+
+  useEffect(() => {
+    if (isGalleryHovered) return;
+    const interval = setInterval(() => {
+      setCurrentGalleryIndex((prev) => (prev >= maxGalleryIndex ? 0 : prev + 1));
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [isGalleryHovered, maxGalleryIndex]);
+
+  const nextGallerySlide = () => {
+    setCurrentGalleryIndex((prev) => (prev >= maxGalleryIndex ? 0 : prev + 1));
+  };
+
+  const prevGallerySlide = () => {
+    setCurrentGalleryIndex((prev) => (prev <= 0 ? maxGalleryIndex : prev - 1));
+  };
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqIndex((prev) => (prev === idx ? null : idx));
+  };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [checkInDate, setCheckInDate] = useState('');
@@ -423,13 +505,26 @@ export function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#f3eddf] overflow-x-hidden font-sans">
       <SEO
-        title="A Symphony of Wildlife & Luxury | Little Affair Sariska"
-        description="Explore the best of Sariska's wilderness in luxurious and spacious private villa space equipped with bedroom, living room, dresser, bathroom, open shower and outside sitting deck."
+        title="Luxury Resort in Sariska – Experience a Boutique Jungle Stay | Little Affair Sariska"
+        description="Welcome to Little Affair, a luxury resort in Sariska near Sariska Tiger Reserve. Enjoy a peaceful stay in private stone villas and cottages, a refreshing swimming pool, warm hospitality and a relaxing family escape amid nature and scenic surroundings."
         path="/landingpage"
-        keywords="Little Affair Sariska, Luxury Resort in Sariska, Stone Villa Sariska, Pet Friendly Resort Sariska, Sariska Tiger Safari Stay"
+        keywords="Little Affair Sariska, Luxury Resort in Sariska, Stone Villa Sariska, Boutique Jungle Stay Sariska, Sariska Tiger Safari Stay"
+        noindex={true}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer
+            }
+          }))
+        }}
       />
 
-      {/* 1. HERO SECTION - "A symphony of wildlife and luxury" written on an image (Check Availability button removed) */}
+      {/* 1. HERO SECTION - "Luxury Resort in Sariska – Experience a Boutique Jungle Stay" written on an image (Check Availability button removed) */}
       <section className="relative min-h-[92dvh] md:min-h-[100dvh] flex items-center justify-center overflow-hidden bg-[#f3eddf] p-2 sm:p-4 pt-20 sm:pt-24">
         <div className="relative w-full min-h-[85dvh] md:min-h-[92dvh] rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl flex items-center justify-center">
           <img
@@ -437,7 +532,7 @@ export function LandingPage() {
             onError={(e) => {
               e.currentTarget.src = '/recreation/AM1_2229.jpg';
             }}
-            alt="A symphony of wildlife and luxury at Little Affair Sariska"
+            alt="Luxury Resort in Sariska – Experience a Boutique Jungle Stay at Little Affair Sariska"
             className="absolute inset-0 w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
@@ -452,10 +547,6 @@ export function LandingPage() {
             >
               <span>Sariska, Rajasthan</span>
               <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1.5 text-[#f3eddf]">
-                <PawPrint className="w-4 h-4" /> Pet Friendly Property
-              </span>
-              <span aria-hidden="true">·</span>
               <span>Luxury Stone Villas &amp; Cottages</span>
             </motion.div>
 
@@ -463,10 +554,10 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-medium mb-6 tracking-tight leading-[1.08] drop-shadow-xl"
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-medium mb-6 tracking-tight leading-[1.12] drop-shadow-xl"
               style={{ textWrap: 'balance' }}
             >
-              A symphony of <span className="italic font-light text-[#f3eddf]">wildlife and luxury</span>
+              Luxury Resort in Sariska – <span className="italic font-light text-[#f3eddf]">Experience a Boutique Jungle Stay</span>
             </motion.h1>
 
             <motion.p
@@ -511,20 +602,20 @@ export function LandingPage() {
               <p className="text-xs uppercase tracking-widest text-accent font-semibold mb-3">
                 Accommodations
               </p>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-6">
-                Luxury Stay
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-6" style={{ textWrap: 'balance' }}>
+                Luxury Stay in Sariska
               </h2>
               <div className="w-16 h-1 bg-accent mx-auto mb-8" />
               <p className="text-gray-700 font-light text-lg sm:text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto">
-                Explore the best of Sariska&apos;s wilderness in luxurious and spacious private villa space equipped with bedroom, living room, dresser, bathroom, open shower and outside sitting deck to help you experience the sense of freedom and stillness all at one place!
+                Welcome to Little Affair, a luxury resort in Sariska near Sariska Tiger Reserve. Enjoy a peaceful stay in private stone villas and cottages, a refreshing swimming pool, warm hospitality and a relaxing family escape amid nature and scenic surroundings.
               </p>
             </div>
           </FadeIn>
 
-          {/* Followed by heading - Stay Options */}
+          {/* Followed by heading - Luxury Villas & Cottages in Sariska */}
           <FadeIn className="text-center mb-10 md:mb-14">
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-3">
-              Stay Options
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-3" style={{ textWrap: 'balance' }}>
+              Luxury Villas &amp; Cottages in Sariska
             </h3>
             <div className="w-16 h-1 bg-accent mx-auto" />
           </FadeIn>
@@ -616,91 +707,134 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 4. FEATURED PROPERTY VIDEO IN BETWEEN SECTIONS - https://www.instagram.com/reel/DYMDW8RB_iv/ */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white rounded-[2.5rem] md:rounded-[3.5rem] p-6 sm:p-10 md:p-14 shadow-xl overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-              <FadeIn direction="right" className="lg:col-span-6 text-center lg:text-left space-y-6">
-                <p className="text-xs uppercase tracking-widest text-accent font-semibold">
-                  Experience Little Affair in Motion
-                </p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 leading-tight" style={{ textWrap: 'balance' }}>
-                  Step Inside Our <span className="italic text-accent">Wilderness Haven</span>
-                </h2>
-                <p className="text-gray-600 font-light text-base sm:text-lg leading-relaxed">
-                  Watch how rustic Aravalli stonework, lush lawns, private plunge pools, and golden-hour tranquility come together at Little Affair Sariska.
-                </p>
-                <div className="pt-2 flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
-                  <Link
-                    to="/book"
-                    className="inline-flex items-center justify-center gap-2 bg-accent text-white px-7 py-3.5 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-accent-dark transition-colors shadow-md whitespace-nowrap"
-                  >
-                    Book Your Stay <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <a
-                    href="https://www.instagram.com/reel/DYMDW8RB_iv/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#f3eddf] text-gray-900 px-6 py-3.5 rounded-full text-sm font-medium hover:bg-[#e7dec8] transition-colors whitespace-nowrap"
-                  >
-                    Watch on Instagram <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </FadeIn>
-
-              <FadeIn direction="left" className="lg:col-span-6 flex justify-center">
-                <div className="w-full max-w-[360px] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-[#f3eddf] bg-black">
-                  <iframe
-                    src="https://www.instagram.com/reel/DYMDW8RB_iv/embed"
-                    title="Little Affair Sariska Featured Video"
-                    className="w-full h-[540px] sm:h-[580px] border-0"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. DINING SECTION - 3 Dining Spaces (Dining, Courtyard Dining, Rooftop Dining) */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 bg-white rounded-[2.5rem] md:rounded-[4rem] shadow-sm">
+      {/* 5. GUEST EXPERIENCE & GALLERY SECTION - Auto Slider + Direct Visit Gallery Button */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 bg-white rounded-[2.5rem] md:rounded-[4rem] shadow-sm overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <FadeIn className="text-center mb-12 md:mb-16">
             <p className="text-xs uppercase tracking-widest text-accent font-semibold mb-3">
-              Culinary Spaces
+              Gallery &amp; Moments
             </p>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-4">
-              Dining
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-4" style={{ textWrap: 'balance' }}>
+              Guest Experience at Little Affair
             </h2>
-            <div className="w-16 h-1 bg-accent mx-auto" />
+            <div className="w-16 h-1 bg-accent mx-auto mb-6" />
+            <p className="text-gray-600 font-light text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+              Real moments from Little Affair: crystal pool relaxation with guests, open Gypsy jungle safaris, lakeside high tea, starlit night dinner setups, and cozy stone villa rooms.
+            </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-            {diningItems.map((item, idx) => (
-              <FadeIn key={idx} delay={idx * 0.08}>
-                <Link
-                  to="/dining"
-                  className="group block rounded-[2rem] overflow-hidden bg-[#f3eddf]/60 hover:bg-[#f3eddf] shadow-md hover:shadow-xl transition-all duration-300"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-gray-200">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+          {/* Auto Slider Container */}
+          <div
+            className="relative px-1 sm:px-2"
+            onMouseEnter={() => setIsGalleryHovered(true)}
+            onMouseLeave={() => setIsGalleryHovered(false)}
+          >
+            {/* Prev Arrow */}
+            <button
+              type="button"
+              onClick={prevGallerySlide}
+              aria-label="Previous gallery slide"
+              className="absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white text-gray-800 shadow-xl border border-gray-200 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            {/* Next Arrow */}
+            <button
+              type="button"
+              onClick={nextGallerySlide}
+              aria-label="Next gallery slide"
+              className="absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white text-gray-800 shadow-xl border border-gray-200 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+
+            {/* Slider Track Viewport */}
+            <div className="overflow-hidden rounded-[2.5rem] py-2">
+              <div
+                className="flex transition-transform duration-700 ease-out"
+                style={{
+                  transform: `translateX(-${currentGalleryIndex * (100 / visibleCards)}%)`
+                }}
+              >
+                {galleryItems.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="w-full md:w-1/2 shrink-0 px-2 sm:px-3.5"
+                  >
+                    <div className="bg-white rounded-[2.25rem] sm:rounded-[2.75rem] p-4 sm:p-5 shadow-xl hover:shadow-2xl transition-all duration-300 border border-black/5 flex flex-col h-full">
+                      {/* Big Clear Image */}
+                      <div
+                        onClick={() => setActiveGalleryModalImage(item.image)}
+                        className="w-full h-[400px] sm:h-[460px] md:h-[500px] rounded-[1.75rem] sm:rounded-[2.25rem] overflow-hidden bg-gray-100 relative group cursor-pointer"
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                          <span className="inline-flex items-center gap-2 bg-white/95 text-gray-900 px-4 py-2 rounded-full text-xs uppercase tracking-widest font-semibold shadow-lg">
+                            <ZoomIn className="w-4 h-4 text-accent" /> View Photo
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Image Text at Bottom */}
+                      <div className="w-full pt-4 px-2 pb-1 flex flex-col justify-between flex-grow">
+                        <div className="flex items-center justify-between gap-3 mb-1.5">
+                          <span className="text-xs uppercase tracking-widest text-accent font-semibold">
+                            {item.category}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setActiveGalleryModalImage(item.image)}
+                            className="inline-flex items-center gap-1 text-xs uppercase tracking-widest font-semibold text-accent hover:text-accent-dark shrink-0 cursor-pointer"
+                          >
+                            <span>Enlarge</span>
+                            <ZoomIn className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <h3 className="font-serif text-2xl sm:text-3xl text-gray-900 font-medium leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm sm:text-base text-gray-600 font-light mt-1.5 leading-relaxed line-clamp-2">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="p-5 sm:p-6 text-center">
-                    <h3 className="text-xl sm:text-2xl font-serif text-gray-900 group-hover:text-accent transition-colors">
-                      {item.title}
-                    </h3>
-                  </div>
-                </Link>
-              </FadeIn>
-            ))}
+                ))}
+              </div>
+            </div>
+
+            {/* Pagination Dots */}
+            <div className="flex items-center justify-center gap-2 mt-6">
+              {Array.from({ length: maxGalleryIndex + 1 }).map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={() => setCurrentGalleryIndex(dotIdx)}
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentGalleryIndex === dotIdx
+                      ? 'w-8 bg-accent'
+                      : 'w-2.5 bg-gray-300 hover:bg-gray-400'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Direct Option to Visit Gallery Page */}
+          <div className="text-center mt-10 md:mt-14">
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-3 bg-accent hover:bg-accent-dark text-white px-8 sm:px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 group"
+            >
+              <span>Explore Full Gallery</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -721,55 +855,75 @@ export function LandingPage() {
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-stretch max-w-5xl mx-auto">
             {/* Thali Image Card */}
-            <FadeIn
-              delay={0.1}
-              onClick={() => setThaliLightboxOpen(true)}
-              className="group cursor-pointer bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col max-w-md mx-auto w-full"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden bg-gray-200">
-                <img
-                  src="/gallery/IMG_7755.jpg"
-                  alt="Traditional Indian & Rajasthani Thali"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <ZoomIn className="text-white w-8 h-8" />
+            <FadeIn delay={0.1} className="h-full flex flex-col">
+              <div className="bg-white rounded-[2.5rem] p-4 sm:p-6 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between w-full max-w-md mx-auto border border-black/5 h-full">
+                <div
+                  onClick={() => setThaliLightboxOpen(true)}
+                  className="w-full h-[500px] sm:h-[540px] rounded-[1.75rem] overflow-hidden bg-gray-100 relative group cursor-pointer"
+                >
+                  <img
+                    src="/gallery/IMG_7755.jpg"
+                    alt="Traditional Indian &amp; Rajasthani Thali"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-2 bg-white/95 text-gray-900 px-4 py-2 rounded-full text-xs uppercase tracking-widest font-semibold shadow-lg">
+                      <ZoomIn className="w-4 h-4 text-accent" /> View Photo
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div className="p-6 sm:p-8 text-center">
-                <h3 className="text-xl sm:text-2xl font-serif text-gray-900 mb-2">
-                  Traditional Indian &amp; Rajasthani Thali
-                </h3>
-                <p className="text-sm sm:text-base text-gray-600 font-light leading-relaxed">
-                  Authentic regional delicacies prepared fresh for every guest.
-                </p>
+
+                <div className="w-full pt-4 px-2 flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif text-lg sm:text-xl text-gray-900 leading-snug">
+                      Traditional Indian &amp; Rajasthani Thali
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-500 font-light mt-0.5">
+                      Authentic regional delicacies
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setThaliLightboxOpen(true)}
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-accent hover:text-accent-dark shrink-0 cursor-pointer"
+                  >
+                    <span>View</span>
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </FadeIn>
 
             {/* Culinary Instagram Reel */}
-            <FadeIn delay={0.2} className="flex flex-col items-center">
-              <div className="bg-white rounded-[2.5rem] p-4 sm:p-6 shadow-xl flex flex-col items-center w-full max-w-md">
-                <div className="w-full rounded-[1.75rem] overflow-hidden bg-black">
+            <FadeIn delay={0.2} className="h-full flex flex-col">
+              <div className="bg-white rounded-[2.5rem] p-4 sm:p-6 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between w-full max-w-md mx-auto border border-black/5 h-full">
+                <div className="w-full h-[500px] sm:h-[540px] rounded-[1.75rem] overflow-hidden bg-black flex items-center justify-center">
                   <iframe
                     src="https://www.instagram.com/reel/DW8vzjmD33I/embed"
                     title="Little Affair Farm-to-Table Culinary Reel"
-                    className="w-full h-[540px] sm:h-[580px] border-0"
+                    className="w-full h-full border-0"
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                     allowFullScreen
                     loading="lazy"
                   />
                 </div>
-                <div className="w-full pt-4 px-2 flex items-center justify-between">
-                  <span className="font-serif text-lg text-gray-900">
-                    Fresh from Our Kitchen
-                  </span>
+
+                <div className="w-full pt-4 px-2 flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif text-lg sm:text-xl text-gray-900 leading-snug">
+                      Farm-to-Table Gastronomy
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-500 font-light mt-0.5">
+                      Fresh from our kitchen
+                    </p>
+                  </div>
                   <a
                     href="https://www.instagram.com/reel/DW8vzjmD33I/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-accent hover:text-accent-dark"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-accent hover:text-accent-dark shrink-0"
                   >
                     <span>Watch Reel</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -830,6 +984,65 @@ export function LandingPage() {
                 </Link>
               </FadeIn>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION - Frequently Asked Questions */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 bg-white/60">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn className="text-center mb-12 md:mb-16">
+            <p className="text-xs uppercase tracking-widest text-accent font-semibold mb-3">
+              Need Help?
+            </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-4" style={{ textWrap: 'balance' }}>
+              Frequently Asked Questions
+            </h2>
+            <div className="w-16 h-1 bg-accent mx-auto" />
+          </FadeIn>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <FadeIn key={idx} delay={idx * 0.05}>
+                  <div className="bg-white rounded-2xl md:rounded-3xl border border-black/5 shadow-md hover:shadow-lg transition-all overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(idx)}
+                      className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 cursor-pointer"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="font-serif text-lg sm:text-xl text-gray-900 font-medium leading-snug">
+                        {idx + 1}. {faq.question}
+                      </span>
+                      <div
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isOpen ? 'bg-accent text-white rotate-180' : 'bg-[#f3eddf] text-gray-700'
+                        }`}
+                      >
+                        <ChevronDown className="w-5 h-5" />
+                      </div>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-1 text-gray-600 font-light text-base sm:text-lg leading-relaxed border-t border-gray-100">
+                            {faq.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1196,11 +1409,10 @@ export function LandingPage() {
                             imageIndex: tIdx
                           })
                         }
-                        className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${
-                          currentIdx === tIdx
+                        className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${currentIdx === tIdx
                             ? 'border-accent scale-105 shadow-lg'
                             : 'border-white/20 opacity-65 hover:opacity-100'
-                        }`}
+                          }`}
                       >
                         <img
                           src={thumb}
@@ -1253,6 +1465,64 @@ export function LandingPage() {
                 <p className="text-sm text-white/75 font-light mt-1">
                   Authentic regional delicacies prepared fresh for every guest.
                 </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* Lightbox for Gallery Modal Image */}
+      <AnimatePresence>
+        {activeGalleryModalImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4"
+            onClick={() => setActiveGalleryModalImage(null)}
+          >
+            <button
+              className="absolute top-6 right-6 text-white/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors z-[101]"
+              onClick={() => setActiveGalleryModalImage(null)}
+            >
+              <X className="w-8 h-8" />
+            </button>
+
+            <div
+              className="max-w-4xl w-full flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <motion.img
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25 }}
+                src={activeGalleryModalImage}
+                alt="Guest Experience Preview"
+                className="max-h-[72vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl"
+              />
+              {(() => {
+                const activeItem = galleryItems.find((g) => g.image === activeGalleryModalImage);
+                if (!activeItem) return null;
+                return (
+                  <div className="mt-4 text-center text-white max-w-2xl px-4">
+                    <span className="text-xs uppercase tracking-widest text-accent font-semibold">
+                      {activeItem.category}
+                    </span>
+                    <h4 className="font-serif text-xl sm:text-2xl md:text-3xl mt-1">
+                      {activeItem.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-white/80 font-light mt-1">
+                      {activeItem.subtitle}
+                    </p>
+                  </div>
+                );
+              })()}
+              <div className="mt-4 flex items-center gap-4">
+                <Link
+                  to="/gallery"
+                  className="inline-flex items-center gap-2 bg-white text-gray-900 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-gray-100 transition-colors shadow-lg"
+                >
+                  View Full Gallery <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </motion.div>
