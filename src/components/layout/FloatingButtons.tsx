@@ -21,10 +21,11 @@ export function FloatingButtons() {
         {/* Call Now Button */}
         <a
           href="tel:+917877083719"
-          className="flex items-center gap-2 bg-accent hover:bg-accent-dark text-white px-5 py-3 rounded-full shadow-lg transition-transform hover:scale-105"
+          className="w-14 h-14 bg-accent hover:bg-accent-dark text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+          aria-label="Call Now"
+          title="Call Now"
         >
-          <Phone className="w-5 h-5 fill-current" />
-          <span className="font-semibold text-sm">Call Now</span>
+          <Phone className="w-6 h-6 fill-current" />
         </a>
       </div>
     </>
