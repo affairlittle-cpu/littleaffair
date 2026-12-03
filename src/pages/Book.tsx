@@ -318,29 +318,6 @@ export function Book() {
                   </div>
                 </div>
 
-                {/* Experiences */}
-                <div>
-                  <h3 className="text-2xl font-serif text-gray-900 mb-6 border-b pb-4">Select Your Experiences</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {[
-                      "Sariska Jungle Safari",
-                      "High Tea by the Boulders",
-                      "High Tea by the Lake",
-                      "Special Celebration Setup",
-                      "Nature and Village Walk",
-                      "Camel Ride"
-                    ].map((adv, idx) => (
-                      <label key={idx} className="flex items-start gap-3 cursor-pointer group bg-[#f8f5f0] p-4 rounded-xl hover:bg-accent/5 transition-colors">
-                        <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border-2 border-gray-300 group-hover:border-accent transition-colors shrink-0">
-                          <input type="checkbox" name="Adventures" value={adv} className="peer sr-only" />
-                          <div className="hidden peer-checked:block w-2.5 h-2.5 bg-accent rounded-sm"></div>
-                        </div>
-                        <span className="text-sm text-gray-700 select-none">{adv}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Submit */}
                 <div className="pt-8 text-center md:text-left border-t">
                   {errorMessage && (
