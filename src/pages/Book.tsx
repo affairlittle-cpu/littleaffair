@@ -138,9 +138,14 @@ export function Book() {
         web3FormData.append("access_key", accessKey);
         web3FormData.append("subject", uniqueSubject);
         web3FormData.append("from_name", `${guestFullName} - Little Affair Sariska`);
+        web3FormData.append("name", guestFullName);
+        if (dataObj['Email']) {
+          web3FormData.append("email", dataObj['Email']);
+          web3FormData.append("replyto", dataObj['Email']);
+        }
         web3FormData.append("Booking_Reference", referenceId);
         Object.entries(dataObj).forEach(([key, val]) => {
-          if (key !== "subject" && key !== "access_key" && key !== "from_name") {
+          if (key !== "subject" && key !== "access_key" && key !== "from_name" && key !== "replyto" && key !== "name" && key !== "email") {
             web3FormData.append(key, val);
           }
         });
@@ -148,11 +153,20 @@ export function Book() {
         promises.push(
           fetch("https://api.web3forms.com/submit", {
             method: "POST",
+            headers: {
+              Accept: "application/json"
+            },
             body: web3FormData
-          }).then(res => res.json())
+          }).then(async (res) => {
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data?.success) {
+              throw new Error(data?.message || `Email submission failed (status ${res.status})`);
+            }
+            return data;
+          })
         );
       } else {
-        console.warn("No VITE_WEB3FORMS_ACCESS_KEY provided for email");
+        throw new Error("Email service is not configured (missing VITE_WEB3FORMS_ACCESS_KEY).");
       }
       
       // 2. Submit to Google Sheets (via Apps Script Webhook)
@@ -180,9 +194,9 @@ export function Book() {
       }
       
       navigate('/thank-you');
-    } catch (error) {
+    } catch (error: any) {
        console.error("Submission error:", error);
-       setErrorMessage("Network error. Please try again or reach out to us directly.");
+       setErrorMessage(error?.message || "Network error. Please try again or reach out to us directly.");
     } finally {
        setIsSubmitting(false);
     }

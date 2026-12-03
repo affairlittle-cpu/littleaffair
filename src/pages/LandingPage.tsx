@@ -456,10 +456,15 @@ export function LandingPage() {
         web3FormData.append('access_key', accessKey);
         web3FormData.append('subject', uniqueSubject);
         web3FormData.append('from_name', `${guestFullName} - Little Affair Sariska (Ads LP)`);
+        web3FormData.append('name', guestFullName);
+        if (dataObj['Email']) {
+          web3FormData.append('email', dataObj['Email']);
+          web3FormData.append('replyto', dataObj['Email']);
+        }
         web3FormData.append('Booking_Reference', referenceId);
         web3FormData.append('Source', 'Google Ads Landing Page (/landingpage)');
         Object.entries(dataObj).forEach(([key, val]) => {
-          if (key !== 'subject' && key !== 'access_key' && key !== 'from_name') {
+          if (key !== 'subject' && key !== 'access_key' && key !== 'from_name' && key !== 'replyto' && key !== 'name' && key !== 'email') {
             web3FormData.append(key, val);
           }
         });
@@ -467,9 +472,20 @@ export function LandingPage() {
         promises.push(
           fetch('https://api.web3forms.com/submit', {
             method: 'POST',
+            headers: {
+              Accept: 'application/json'
+            },
             body: web3FormData
-          }).then((res) => res.json())
+          }).then(async (res) => {
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data?.success) {
+              throw new Error(data?.message || `Email submission failed (status ${res.status})`);
+            }
+            return data;
+          })
         );
+      } else {
+        throw new Error('Email service is not configured (missing VITE_WEB3FORMS_ACCESS_KEY).');
       }
 
       if (sheetWebhook) {
@@ -494,9 +510,9 @@ export function LandingPage() {
       }
 
       navigate('/thank-you');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Submission error:', error);
-      setErrorMessage('Network error. Please try again or call us directly.');
+      setErrorMessage(error?.message || 'Network error. Please try again or call us directly.');
     } finally {
       setIsSubmitting(false);
     }
