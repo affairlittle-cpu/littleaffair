@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Compass, Coffee, Map, Palmtree, ArrowRight } from 'lucide-react';
+import { Compass, Coffee, Map, Sparkles, Clock, Users, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 
@@ -21,48 +21,83 @@ function FadeIn({ children, delay = 0, className, direction = "up" }: { children
   );
 }
 
-const experiences = [
+export interface ExperienceCardItem {
+  slug: string;
+  title: string;
+  category: string;
+  duration: string;
+  groupSize: string;
+  description: string;
+  icon: typeof Compass;
+  image: string;
+}
+
+export const EXPERIENCES_LIST: ExperienceCardItem[] = [
   {
-    title: "Leopard Trail",
-    description: "Take a journey into the nearby buffer forests of Sariska Tiger Reserve where wilderness meets rustic charm, complete with a local safari expert and a leisurely high tea.",
+    slug: 'sariska-jungle-safari',
+    title: 'Sariska Jungle Safari',
+    category: 'Wildlife Safari',
+    duration: '3.5 Hours',
+    groupSize: 'Up to 6 Guests / Jeep',
+    description:
+      'Travel in an open-air 4x4 safari Gypsy with an expert naturalist into the expanse of Sariska Tiger Reserve to spot birds, deer, leopards, and the majestic tiger.',
     icon: Compass,
-    image: "/experiences/leopard_trail/IMG_7804.jpg"
+    image: '/experiences/sariska-jungle-safari-1.webp'
   },
   {
-    title: "High Tea by the Boulders",
-    description: "Soak in the breathtaking views on the boulders accompanied by delicious food and a leisurely setting just for you.",
+    slug: 'high-tea-by-the-boulders',
+    title: 'High Tea by the Boulders',
+    category: 'Scenic Sunset',
+    duration: '90 Mins',
+    groupSize: '2–10 Guests',
+    description:
+      'Soak in golden-hour Aravalli panoramas atop ancient granite boulders, accompanied by freshly brewed tea, artisanal snacks, and warm hospitality.',
     icon: Coffee,
-    image: "/experiences/high-tea-by-the-boulders-1.jpg"
+    image: '/experiences/high-tea-by-the-boulders-1.webp'
   },
   {
-    title: "High Tea by the Lake",
-    description: "Savor breathtaking lakeside view amidst a leisurely setting, creating an unforgettable blend of nature, delicious food, and tranquility.",
+    slug: 'high-tea-by-the-lake',
+    title: 'High Tea by the Lake',
+    category: 'Lakeside Leisure',
+    duration: '60–90 Mins',
+    groupSize: '2–8 Guests',
+    description:
+      'Unwind beside tranquil waters with steaming tea, savory treats, and serene hillside reflections in a peaceful private lakeside setting.',
     icon: Coffee,
-    image: "/experiences/high-tea-by-the-lake-1.jpg"
+    image: '/experiences/high-tea-by-the-lake-1.webp'
   },
   {
-    title: "Bush/Farm Dinner",
-    description: "The perfect way to end your day with a rustic touch to it is a hearty and memorable dining experience in the Jungle/Farm, surrounded by the beauty and wilderness of Tehla.",
-    icon: Palmtree,
-    image: "/experiences/bush-farm-dinner-1.jpg"
+    slug: 'special-celebration-setup',
+    title: 'Special Celebration Setup',
+    category: 'Private Celebrations',
+    duration: 'Custom',
+    groupSize: '2–8 Guests',
+    description:
+      'Celebrate birthdays, anniversaries, or romantic evenings under starlit skies with lantern-lit private dining and bespoke wilderness decor.',
+    icon: Sparkles,
+    image: '/experiences/special-setup-1.webp'
   },
   {
-    title: "Special Setup",
-    description: "At our wilderness lodge, we take immense pleasure in crafting tailor-made and unforgettable experiences for our guests to celebrate their special occasion.",
-    icon: Compass,
-    image: "/experiences/special-setup-1.jpg"
-  },
-  {
-    title: "Nature/Village Walk",
-    description: "Explore the wilderness with our team and peek into the unseen wildlife and adventures of the forest. Mingle with the locals, get to know in-depth about the local flora and fauna!",
+    slug: 'nature-and-village-walk',
+    title: 'Nature and Village Walk',
+    category: 'Cultural Trail',
+    duration: '60–90 Mins',
+    groupSize: '2–10 Guests',
+    description:
+      'Walk guided rural trails around Tehla with our naturalists, discover local flora and fauna, and experience authentic Rajasthani village life.',
     icon: Map,
-    image: "/experiences/nature-village-walk-1.jpg"
+    image: '/experiences/nature-village-walk-1.webp'
   },
   {
-    title: "Sariska Jungle Safari",
-    description: "Travel in the back of a covered, open-air safari truck/ jeep, with an expert guide and Venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!",
+    slug: 'camel-ride',
+    title: 'Camel Ride',
+    category: 'Countryside Trail',
+    duration: '45–60 Mins',
+    groupSize: '1–4 Guests',
+    description:
+      'Enjoy a traditional Rajasthani camel ride across quiet village paths and scenic Aravalli foothills at a relaxed, unhurried pace.',
     icon: Compass,
-    image: "/experiences/sariska-jungle-safari-1.jpg"
+    image: '/experiences/camel-ride-1.webp'
   }
 ];
 
@@ -70,33 +105,32 @@ export function Experiences() {
   return (
     <div className="flex flex-col min-h-screen bg-[#f3eddf] overflow-x-hidden font-sans pt-24 md:pt-32">
       <SEO 
-        title="Curated Experiences & Wildlife Safaris | Little Affair Sariska"
-        description="Discover unforgettable adventures at Little Affair Sariska: Sariska Jungle Safari, Bush Farm Dinners, High Tea by the Boulders, High Tea by the Lake, and Nature Village Walks."
+        title="Experiences | Little Affair Sariska"
+        description="Discover curated experiences at Little Affair Sariska: Sariska Jungle Safari, High Tea by the Boulders, High Tea by the Lake, Special Celebration Setup, Nature and Village Walk, and Camel Ride."
         path="/experiences"
-        keywords="Sariska Jungle Safari, High Tea by the Boulders, Bush Farm Dinner Sariska, Sariska activities, Wildlife safari Rajasthan, Nature walk Sariska"
+        keywords="Sariska Jungle Safari, High Tea by the Boulders, High Tea by the Lake, Special Celebration Setup Sariska, Nature and Village Walk, Camel Ride Sariska"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ItemList",
           "name": "Experiences at Little Affair Sariska",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Sariska Jungle Safari" },
-            { "@type": "ListItem", "position": 2, "name": "Bush Farm Dinner" },
-            { "@type": "ListItem", "position": 3, "name": "High Tea by the Boulders" },
-            { "@type": "ListItem", "position": 4, "name": "High Tea by the Lake" },
-            { "@type": "ListItem", "position": 5, "name": "Nature & Village Walk" }
-          ]
+          "itemListElement": EXPERIENCES_LIST.map((exp, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": exp.title,
+            "url": `https://www.littleaffairsariska.com/experiences/${exp.slug}`
+          }))
         }}
       />
       
       {/* Hero Header */}
-      <section className="px-4 md:px-8 mb-12 md:mb-24">
+      <section className="px-4 md:px-8 mb-12 md:mb-20">
         <div className="max-w-7xl mx-auto text-center">
           <FadeIn>
             <div className="inline-flex items-center gap-2 bg-white px-6 py-2 rounded-full text-xs tracking-widest uppercase font-semibold text-accent mb-8 shadow-sm">
               <Compass className="w-4 h-4" /> Discover
             </div>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-gray-900 mb-8 leading-tight tracking-tight">
-              <span className="italic text-accent">Experiences</span> & Adventure
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-gray-900 mb-6 leading-tight tracking-tight">
+              <span className="italic text-accent">Experiences</span>
             </h1>
           </FadeIn>
         </div>
@@ -104,48 +138,69 @@ export function Experiences() {
 
       {/* Main Content */}
       <section className="px-4 md:px-8 mb-24">
-        <div className="max-w-4xl mx-auto text-center mb-20">
+        <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
           <FadeIn delay={0.2} direction="up">
             <p className="text-gray-600 font-light text-xl md:text-2xl leading-relaxed mb-6">
-              Focusing on relaxing and slowing down, there are various activities awaiting you. With the best symphony of wildlife, water bodies and stunning landscapes, Little Affair is all about cherishing the moments that life has to offer.
+              Focusing on relaxing and slowing down, there are various curated experiences awaiting you. With the best symphony of wildlife, tranquil lakes, and Aravalli landscapes, Little Affair is all about cherishing timeless moments in nature.
             </p>
             <p className="text-gray-600 font-light text-lg md:text-xl leading-relaxed">
-              There are plenty of on-property amenities to keep you entertained, plus natural settings that ensure great views. To enhance the experience, Little Affair has various outdoor activities for you to indulge in!
+              From thrilling jungle safaris to peaceful lakeside high teas, private starlit celebrations, guided village walks, and traditional camel rides, every experience is crafted around authentic hospitality.
             </p>
           </FadeIn>
         </div>
 
-        {/* Bento Grid Experiences */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {experiences.map((exp, index) => {
-            const slug = exp.title.toLowerCase().replace(/ \/ /g, '-').replace(/\//g, '-').replace(/ /g, '-');
-            return (
-              <FadeIn key={index} delay={index * 0.1} className="h-full">
-                <Link to={`/experiences/${slug}`} className="block h-full">
-                  <div className="bg-white rounded-[2.5rem] overflow-hidden shadow-xl h-full flex flex-col group hover:-translate-y-2 transition-transform duration-300">
-                    <div className="h-64 overflow-hidden relative">
-                      <img src={exp.image} alt={exp.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span className="text-white uppercase tracking-widest text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-2">View Details <ArrowRight className="w-4 h-4" /></span>
-                      </div>
-                      <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-2xl shadow-lg transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-100">
-                         <exp.icon className="w-6 h-6 text-accent" />
+        {/* 6 Curated Experience Cards */}
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {EXPERIENCES_LIST.map((exp, index) => (
+            <FadeIn key={exp.slug} delay={index * 0.08} className="h-full">
+              <Link to={`/experiences/${exp.slug}`} className="block h-full group">
+                <article className="bg-white rounded-[2.25rem] overflow-hidden shadow-lg hover:shadow-2xl border border-black/5 h-full flex flex-col group-hover:-translate-y-2 transition-all duration-300">
+                  <div className="aspect-[4/3] overflow-hidden relative bg-gray-100">
+                    <img
+                      src={exp.image}
+                      alt={`${exp.title} at Little Affair Sariska`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+
+                    {/* Top badges */}
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                      <span className="bg-white/95 backdrop-blur-md text-accent px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-widest font-semibold shadow-sm">
+                        {exp.category}
+                      </span>
+                      <div className="bg-white/95 backdrop-blur-md p-2.5 rounded-full shadow-sm text-accent">
+                        <exp.icon className="w-4 h-4" />
                       </div>
                     </div>
-                    <div className="p-8 flex flex-col flex-grow">
-                      <h3 className="text-2xl font-serif text-gray-900 mb-4">{exp.title}</h3>
-                      <p className="text-gray-600 font-light text-base leading-relaxed flex-grow mb-6">
-                        {exp.description}
-                      </p>
-                      <div className="flex items-center text-accent text-sm font-semibold uppercase tracking-widest gap-2 group-hover:text-accent-dark transition-colors mt-auto">
-                        Learn More <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
+
+                    {/* Bottom image metadata */}
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-medium">
+                      <span className="inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full">
+                        <Clock className="w-3.5 h-3.5" /> {exp.duration}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full">
+                        <Users className="w-3.5 h-3.5" /> {exp.groupSize}
+                      </span>
                     </div>
                   </div>
-                </Link>
-              </FadeIn>
-            );
-          })}
+
+                  <div className="p-7 sm:p-8 flex flex-col flex-grow">
+                    <h2 className="text-2xl font-serif text-gray-900 mb-3 group-hover:text-accent transition-colors leading-snug">
+                      {exp.title}
+                    </h2>
+                    <p className="text-gray-600 font-light text-base leading-relaxed flex-grow mb-6">
+                      {exp.description}
+                    </p>
+                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-accent text-xs font-semibold uppercase tracking-widest group-hover:text-accent-dark transition-colors mt-auto">
+                      <span>Explore Experience</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                    </div>
+                  </div>
+                </article>
+              </Link>
+            </FadeIn>
+          ))}
         </div>
       </section>
 

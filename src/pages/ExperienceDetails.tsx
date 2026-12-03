@@ -37,10 +37,10 @@ const experienceData: Record<string, any> = {
     desc3: "The experience is made even more special with a leisurely high tea, allowing you to pause, soak in the surroundings and enjoy the simple beauty of the forest and countryside.",
     desc4: "A little adventure, a little wilderness, and a lovely little affair with Sariska.",
     images: [
-      "/experiences/leopard_trail/IMG_7804.jpg",
-      "/experiences/leopard_trail/IMG_7807.jpg",
-      "/experiences/leopard_trail/IMG_7809.jpg",
-      "/experiences/leopard_trail/IMG_7823.jpg"
+      "/experiences/leopard_trail/IMG_7804.webp",
+      "/experiences/leopard_trail/IMG_7807.webp",
+      "/experiences/leopard_trail/IMG_7809.webp",
+      "/experiences/leopard_trail/IMG_7823.webp"
     ]
   },
   "high-tea-by-the-boulders": {
@@ -57,10 +57,10 @@ const experienceData: Record<string, any> = {
     desc2: "As you soak in the picturesque surroundings, tantalize your taste buds with a delectable spread of high tea delights. From cookies to savory sandwiches and crispy pakoras, our high tea menu is designed to satisfy every craving and fuel your adventurous spirit.",
     desc3: "Whether you’re seeking a romantic escape, a family outing, or a memorable time with friends, our “High Tea by the Boulders” package promises an unforgettable experience that blends adventure, relaxation, and high tea delights.",
     images: [
-      "/experiences/high-tea-by-the-boulders-1.jpg",
-      "/experiences/high-tea-by-the-boulders-2.jpg",
-      "/experiences/high-tea-by-the-boulders-3.jpg",
-      "/experiences/high-tea-by-the-boulders-4.jpg"
+      "/experiences/high-tea-by-the-boulders-1.webp",
+      "/experiences/high-tea-by-the-boulders-2.webp",
+      "/experiences/high-tea-by-the-boulders-3.webp",
+      "/experiences/high-tea-by-the-boulders-4.webp"
     ]
   },
   "high-tea-by-the-lake": {
@@ -77,10 +77,10 @@ const experienceData: Record<string, any> = {
     desc2: "Take a seat at our beautifully set-up lakeside area and prepare to be pampered with a delightful high tea experience. Sip on your choice of tea, coffee, or beverages, served fresh and piping hot, as you unwind and soak in the tranquil atmosphere.",
     desc3: "Whether you’re celebrating a special occasion or simply craving a moment of peace and relaxation amidst nature, our “High Tea by the Lake” package promises an experience that will leave you with cherished memories to last a lifetime.",
     images: [
-      "/experiences/high-tea-by-the-lake-1.jpg",
-      "/experiences/high-tea-by-the-lake-2.jpg",
-      "/experiences/high-tea-by-the-lake-3.jpg",
-      "/experiences/high-tea-by-the-lake-4.jpg"
+      "/experiences/high-tea-by-the-lake-1.webp",
+      "/experiences/high-tea-by-the-lake-2.webp",
+      "/experiences/high-tea-by-the-lake-3.webp",
+      "/experiences/high-tea-by-the-lake-4.webp"
     ]
   },
   "bush-farm-dinner": {
@@ -96,14 +96,14 @@ const experienceData: Record<string, any> = {
     desc2: "As you dine under the open sky, surrounded by the rugged beauty of Sariska, you’ll create memories to last a lifetime. Whether you’re celebrating a special occasion or simply savoring the joy of being alive, our Bush/farm Dinner package promises an experience that will leave you breathless and craving more.",
     desc3: "",
     images: [
-      "/experiences/bush-farm-dinner-1.jpg",
-      "/experiences/bush-farm-dinner-2.jpg",
-      "/experiences/bush-farm-dinner-3.jpg",
-      "/experiences/bush-farm-dinner-4.jpg"
+      "/experiences/bush-farm-dinner-1.webp",
+      "/experiences/bush-farm-dinner-2.webp",
+      "/experiences/bush-farm-dinner-3.webp",
+      "/experiences/bush-farm-dinner-4.webp"
     ]
   },
-  "special-setup": {
-    title: "Special Setup",
+  "special-celebration-setup": {
+    title: "Special Celebration Setup",
     location: "Sariska, Alwar",
     shortDesc: "At our wilderness lodge, we take immense pleasure in crafting tailor-made and unforgettable experiences for our guests to celebrate their special occasion.",
     stats: [
@@ -115,14 +115,14 @@ const experienceData: Record<string, any> = {
     desc2: "Imagine a secluded clearing transformed with the warm glow of fairy lights and lanterns, providing the perfect backdrop for a romantic dinner under the starlit sky. For birthdays, we go the extra mile with the custom jungle setup with tea lights and selected menu, ensuring that your day is celebrated in style amidst the lush greenery.",
     desc3: "",
     images: [
-      "/experiences/special-setup-1.jpg",
-      "/experiences/special-setup-2.jpg",
-      "/experiences/special-setup-3.jpg",
-      "/experiences/special-setup-4.jpg"
+      "/experiences/special-setup-1.webp",
+      "/experiences/special-setup-2.webp",
+      "/experiences/special-setup-3.webp",
+      "/experiences/special-setup-4.webp"
     ]
   },
-  "nature-village-walk": {
-    title: "Nature/Village Walk",
+  "nature-and-village-walk": {
+    title: "Nature and Village Walk",
     location: "Sariska, Alwar",
     shortDesc: "Explore the wilderness with our team and peek into the unseen wildlife and adventures of the forest. Mingle with the locals, get to know in-depth about the local flora and fauna!",
     stats: [
@@ -130,19 +130,19 @@ const experienceData: Record<string, any> = {
       { label: "Duration - 60-90 Minutes", icon: Clock }
     ],
     desc1: "Join us as we venture deep into the untouched beauty of the Village, offering you a unique opportunity to witness the wonders of different culture and uncover hidden adventures that await.",
-    desc2: "Immerse yourself in the local culture by mingling with the friendly residents who call the forest home. Gain insights into their traditional practices, stories, and a deep understanding of the delicate balance between humans and nature. During your jungle walk get a chance to explore the local flora and fona and you might be lucky to spot some buffalows, nilgai, rabbits and much more. This unique opportunity allows you to form connections that go beyond the surface, fostering a sense of appreciation for the environment and its inhabitants.",
+    desc2: "Immerse yourself in the local culture by mingling with the friendly residents who call the forest home. Gain insights into their traditional practices, stories, and a deep understanding of the delicate balance between humans and nature. During your jungle walk get a chance to explore the local flora and fauna and you might be lucky to spot nilgai, peacocks, rabbits, and vibrant birdlife along the rural trails.",
     desc3: "",
     images: [
-      "/experiences/nature-village-walk-1.jpg",
-      "/experiences/nature-village-walk-2.jpg",
-      "/experiences/nature-village-walk-3.jpg",
-      "/experiences/nature-village-walk-4.jpg"
+      "/experiences/nature-village-walk-1.webp",
+      "/experiences/nature-village-walk-2.webp",
+      "/experiences/nature-village-walk-3.webp",
+      "/experiences/nature-village-walk-4.webp"
     ]
   },
   "sariska-jungle-safari": {
-    title: "Sariska Tiger Safari",
+    title: "Sariska Jungle Safari",
     location: "Sariska, Alwar",
-    shortDesc: "Travel in the back of a covered, open-air safari truck/ jeep, with an expert guide and Venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!",
+    shortDesc: "Travel in the back of a covered, open-air safari Gypsy with an expert guide and venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!",
     stats: [
       { label: "Upto 6 People per Jeep", icon: Users },
       { label: "Duration - 3.5 Hrs", icon: Clock },
@@ -152,29 +152,29 @@ const experienceData: Record<string, any> = {
     desc2: "As you navigate through the rugged terrain of Sariska National Park, keep your eyes peeled for sightings of the park’s resident inhabitants. From graceful deer grazing in the meadows to exotic bird species flitting through the treetops, every moment promises a new and exciting encounter with nature.",
     desc3: "",
     images: [
-      "/landing/safari/2.jpg",
-      "/landing/safari/1.jpg",
-      "/landing/safari/3.jpg",
-      "/landing/safari/4.jpg"
+      "/experiences/sariska-jungle-safari-1.webp",
+      "/experiences/sariska-jungle-safari-2.webp",
+      "/experiences/sariska-jungle-safari-3.webp",
+      "/gallery/IMG_7807.webp"
     ]
   },
-  "sariska-tiger-safari": {
-    title: "Sariska Tiger Safari",
+  "camel-ride": {
+    title: "Camel Ride",
     location: "Sariska, Alwar",
-    shortDesc: "Travel in the back of a covered, open-air safari truck/ jeep, with an expert guide and Venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!",
+    shortDesc: "Set out on a traditional Rajasthani camel ride across quiet village trails and scenic Aravalli foothills near Tehla, guided by local handlers.",
     stats: [
-      { label: "Upto 6 People per Jeep", icon: Users },
-      { label: "Duration - 3.5 Hrs", icon: Clock },
-      { label: "Subject to Availability", icon: Info }
+      { label: "1-4 People", icon: Users },
+      { label: "Duration - 45-60 Minutes", icon: Clock },
+      { label: "Experienced Local Handler", icon: Info }
     ],
-    desc1: "Prepare for a thrilling 3.5-hour expedition deep into the heart of Sariska’s untamed wilderness. With experienced forest guides leading the way, you’ll venture off the beaten path and into the realm of majestic tigers, elusive leopards, and a myriad of other fascinating wildlife species.",
-    desc2: "As you navigate through the rugged terrain of Sariska National Park, keep your eyes peeled for sightings of the park’s resident inhabitants. From graceful deer grazing in the meadows to exotic bird species flitting through the treetops, every moment promises a new and exciting encounter with nature.",
-    desc3: "",
+    desc1: "Experience the timeless charm of rural Rajasthan with a leisurely camel ride along the peaceful dirt paths surrounding Little Affair Sariska. Framed by the rugged Aravalli hills and open countryside, this unhurried trail lets you soak in the landscape from a classic desert-state vantage point.",
+    desc2: "Led by an experienced local handler, the ride winds past traditional farms, scrub-forest edges, and quiet village lanes—making it a memorable outdoor activity for couples, families, and children alike.",
+    desc3: "Best enjoyed during the golden morning or late afternoon hours when the Aravalli light softens across the valley.",
     images: [
-      "/landing/safari/2.jpg",
-      "/landing/safari/1.jpg",
-      "/landing/safari/3.jpg",
-      "/landing/safari/4.jpg"
+      "/experiences/camel-ride-1.webp",
+      "/experiences/nature-village-walk-1.webp",
+      "/experiences/nature-village-walk-3.webp",
+      "/gallery/IMG_7798.webp"
     ]
   }
 };

@@ -57,62 +57,62 @@ function FadeIn({
 const recreationItems = [
   {
     title: 'Swimming Pool',
-    coverImage: '/recreation/AM1_2229.jpg',
+    coverImage: '/recreation/AM1_2229.webp',
     images: [
-      '/recreation/AM1_2229.jpg',
-      '/landing/recreation/pool/1.jpg',
-      '/landing/recreation/pool/2.jpg',
-      '/landing/recreation/pool/4.jpg'
+      '/recreation/AM1_2229.webp',
+      '/landing/recreation/pool/1.webp',
+      '/landing/recreation/pool/2.webp',
+      '/landing/recreation/pool/4.webp'
     ]
   },
   {
     title: 'Library and Lounge',
-    coverImage: '/landing/recreation/library-lounge/3.jpg',
+    coverImage: '/landing/recreation/library-lounge/3.webp',
     images: [
-      '/landing/recreation/library-lounge/3.jpg',
-      '/landing/recreation/library-lounge/1.jpg',
-      '/landing/recreation/library-lounge/4.jpg',
-      '/recreation/AM1_2332-HDR.jpg'
+      '/landing/recreation/library-lounge/3.webp',
+      '/landing/recreation/library-lounge/1.webp',
+      '/landing/recreation/library-lounge/4.webp',
+      '/recreation/AM1_2332-HDR.webp'
     ]
   },
   {
     title: 'Snooker Lounge',
-    coverImage: '/landing/recreation/snooker/1.jpg',
+    coverImage: '/landing/recreation/snooker/1.webp',
     images: [
-      '/landing/recreation/snooker/1.jpg',
-      '/landing/recreation/snooker/2.jpg',
-      '/recreation/AM1_2312-HDR.jpg',
-      '/recreation/AM1_2326-HDR.jpg'
+      '/landing/recreation/snooker/1.webp',
+      '/landing/recreation/snooker/2.webp',
+      '/recreation/AM1_2312-HDR.webp',
+      '/recreation/AM1_2326-HDR.webp'
     ]
   },
   {
     title: 'Gym',
-    coverImage: '/landing/recreation/gym/3.jpg',
+    coverImage: '/landing/recreation/gym/3.webp',
     images: [
-      '/landing/recreation/gym/3.jpg',
-      '/landing/recreation/gym/1.jpg',
-      '/landing/recreation/gym/2.jpg',
-      '/landing/recreation/gym/3.jpg'
+      '/landing/recreation/gym/3.webp',
+      '/landing/recreation/gym/1.webp',
+      '/landing/recreation/gym/2.webp',
+      '/landing/recreation/gym/3.webp'
     ]
   },
   {
     title: 'Kids Play Area',
-    coverImage: '/landing/recreation/kids/1.jpg',
+    coverImage: '/landing/recreation/kids/1.webp',
     images: [
-      '/landing/recreation/kids/1.jpg',
-      '/landing/recreation/kids/2.jpg',
-      '/landing/recreation/kids/3.jpg',
-      '/recreation/AM1_2302-HDR.jpg'
+      '/landing/recreation/kids/1.webp',
+      '/landing/recreation/kids/2.webp',
+      '/landing/recreation/kids/3.webp',
+      '/recreation/AM1_2302-HDR.webp'
     ]
   },
   {
     title: 'Bonfire',
-    coverImage: '/experiences/bush-farm-dinner-1.jpg',
+    coverImage: '/experiences/bush-farm-dinner-1.webp',
     images: [
-      '/experiences/bush-farm-dinner-1.jpg',
-      '/gallery/IMG_7767.jpg',
-      '/experiences/bush-farm-dinner-2.jpg',
-      '/experiences/bush-farm-dinner-3.jpg'
+      '/experiences/bush-farm-dinner-1.webp',
+      '/gallery/IMG_7767.webp',
+      '/experiences/bush-farm-dinner-2.webp',
+      '/experiences/bush-farm-dinner-3.webp'
     ]
   }
 ];
@@ -122,61 +122,61 @@ const galleryItems = [
     title: 'Refreshing Swimming Pool',
     category: 'Swimming Pool',
     subtitle: 'Dive into serenity in our crystal-blue swimming pool framed by heritage stone arches and Aravalli hills.',
-    image: '/recreation/AM1_2229.jpg'
+    image: '/recreation/AM1_2229.webp'
   },
   {
     title: 'Sariska Jungle Safari',
     category: 'Gypsy Safari',
     subtitle: 'Guests embarking on an exhilarating open 4x4 Gypsy safari tracking wildlife across Sariska.',
-    image: '/gallery/IMG_7807.jpg'
+    image: '/gallery/IMG_7807.webp'
   },
   {
     title: 'Lakeside High Tea',
     category: 'High Tea Experience',
     subtitle: 'Guests enjoying fresh tea, savoury delicacies, and personal hospitality beside peaceful waters.',
-    image: '/gallery/IMG_7762.jpg'
+    image: '/gallery/IMG_7762.webp'
   },
   {
     title: 'Romantic Starlit Night Dinner Setup',
     category: 'Night Dinner Setup',
     subtitle: 'Enchanting candlelit private dinner setup in the wilderness illuminated by lanterns and fairy lights.',
-    image: '/gallery/IMG_7771.jpg'
+    image: '/gallery/IMG_7771.webp'
   },
   {
     title: 'Luxury Stone Villa Room & Morning Tea',
     category: 'Room Ambiance',
     subtitle: 'Relaxing inside handcrafted stone villas with morning tea, quiet comfort, and plush bedding.',
-    image: '/gallery/IMG_7775.jpg'
+    image: '/gallery/IMG_7775.webp'
   },
   {
     title: 'Special Sunset Setup on the Rocks',
     category: 'Boulders Experience',
     subtitle: 'Guests soaking in golden sunset vistas from private floor cushions atop ancient granite rocks.',
-    image: '/gallery/IMG_7765.jpg'
+    image: '/gallery/IMG_7765.webp'
   },
   {
     title: 'Safari Trail High Tea by the Gypsy',
     category: 'Safari & High Tea',
     subtitle: 'Guests enjoying high tea picnic treats right beside the 4x4 Gypsy along scenic mountain trails.',
-    image: '/gallery/IMG_7806.jpg'
+    image: '/gallery/IMG_7806.webp'
   },
   {
     title: 'Quiet Poolside Reading & Leisure',
     category: 'Poolside Leisure',
     subtitle: 'Serene moments dipped in calmness beside private waters surrounded by birdsong and greenery.',
-    image: '/gallery/IMG_7759.jpg'
+    image: '/gallery/IMG_7759.webp'
   },
   {
     title: 'Under-the-Stars Cinema & Dinner Setup',
     category: 'Night Dining & Cinema',
     subtitle: 'Open-air movie screening under starlit skies paired with ambient dinner table arrangements.',
-    image: '/gallery/IMG_7769.jpg'
+    image: '/gallery/IMG_7769.webp'
   },
   {
     title: 'Handcrafted Stone Villa Master Bedroom',
     category: 'Villa Accommodations',
     subtitle: 'Spacious boutique stone interiors, rustic wooden beams, and panoramic mountain window bay.',
-    image: '/stay/indoor/AM1_2243-HDR.jpg'
+    image: '/stay/indoor/AM1_2243-HDR.webp'
   }
 ];
 
@@ -184,7 +184,7 @@ const experiencesList = [
   {
     title: 'Sariska Jungle Safari',
     slug: 'sariska-jungle-safari',
-    image: '/gallery/IMG_7807.jpg',
+    image: '/gallery/IMG_7807.webp',
     icon: Compass,
     description:
       'Travel in the back of a covered, open-air safari truck/jeep, with an expert guide and venture into the expanse of Sariska to get an up-close view of a variety of birds, mammals and of course the majestic Tiger!'
@@ -192,7 +192,7 @@ const experiencesList = [
   {
     title: 'Leopard Trail',
     slug: 'leopard-trail',
-    image: '/experiences/leopard_trail/IMG_7804.jpg',
+    image: '/experiences/leopard_trail/IMG_7804.webp',
     icon: Compass,
     description:
       'Take a journey into the nearby buffer forests of Sariska Tiger Reserve where wilderness meets rustic charm, complete with a local safari expert and a leisurely high tea.'
@@ -200,7 +200,7 @@ const experiencesList = [
   {
     title: 'High Tea by the Boulders',
     slug: 'high-tea-by-the-boulders',
-    image: '/gallery/IMG_7765.jpg',
+    image: '/gallery/IMG_7765.webp',
     icon: Coffee,
     description:
       'Soak in the breathtaking views on the boulders accompanied by delicious food and a leisurely setting just for you.'
@@ -208,7 +208,7 @@ const experiencesList = [
   {
     title: 'Bush/Farm Dinner',
     slug: 'bush-farm-dinner',
-    image: '/gallery/IMG_7767.jpg',
+    image: '/gallery/IMG_7767.webp',
     icon: Palmtree,
     description:
       'The perfect way to end your day with a rustic touch to it is a hearty and memorable dining experience in the Jungle/Farm, surrounded by the beauty and wilderness of Tehla.'
@@ -216,7 +216,7 @@ const experiencesList = [
   {
     title: 'Special Setup',
     slug: 'special-setup',
-    image: '/gallery/IMG_7771.jpg',
+    image: '/gallery/IMG_7771.webp',
     icon: Compass,
     description:
       'At our wilderness lodge, we take immense pleasure in crafting tailor-made and unforgettable experiences for our guests to celebrate their special occasion.'
@@ -224,7 +224,7 @@ const experiencesList = [
   {
     title: 'Nature/Village Walk',
     slug: 'nature-village-walk',
-    image: '/experiences/nature-village-walk-1.jpg',
+    image: '/experiences/nature-village-walk-1.webp',
     icon: Map,
     description:
       'Explore the wilderness with our team and peek into the unseen wildlife and adventures of the forest. Mingle with the locals, get to know in-depth about the local flora and fauna!'
@@ -530,7 +530,7 @@ export function LandingPage() {
           <img
             src="https://i.postimg.cc/y829HSW-Z/Whats-App-Image-2024-02-26-at-10-25-54-243793df.jpg"
             onError={(e) => {
-              e.currentTarget.src = '/recreation/AM1_2229.jpg';
+              e.currentTarget.src = '/recreation/AM1_2229.webp';
             }}
             alt="Luxury Resort in Sariska – Experience a Boutique Jungle Stay at Little Affair Sariska"
             className="absolute inset-0 w-full h-full object-cover"
@@ -864,7 +864,7 @@ export function LandingPage() {
                   className="w-full h-[500px] sm:h-[540px] rounded-[1.75rem] overflow-hidden bg-gray-100 relative group cursor-pointer"
                 >
                   <img
-                    src="/gallery/IMG_7755.jpg"
+                    src="/gallery/IMG_7755.webp"
                     alt="Traditional Indian &amp; Rajasthani Thali"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -1454,7 +1454,7 @@ export function LandingPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25 }}
-                src="/gallery/IMG_7755.jpg"
+                src="/gallery/IMG_7755.webp"
                 alt="Traditional Indian & Rajasthani Thali"
                 className="max-h-[78vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl"
               />

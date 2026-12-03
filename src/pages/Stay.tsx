@@ -49,6 +49,9 @@ export interface RoomCategoryData {
   slug: string;
   title: string;
   subtitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  seoKeywords: string;
   coverImage: string;
   images: string[];
   comfortAndEssentials: string[];
@@ -60,22 +63,27 @@ export interface RoomCategoryData {
 
 export const ROOM_CATEGORIES: RoomCategoryData[] = [
   {
-    slug: 'stone-villa-with-private-sit-out',
-    title: 'Stone Villa With Private Sit Out',
+    slug: 'stone-villa-with-private-sitout',
+    title: 'Stone Villa With Private Sitout',
     subtitle: 'Along with Open Shower and Private Terrace with Day-Bed',
-    coverImage: '/landing/stay/stone-villa-private-sitout/1.jpg',
+    seoTitle: 'Stone Villa With Private Sitout | Little Affair Sariska',
+    seoDescription:
+      'Book the Stone Villa With Private Sitout at Little Affair Sariska featuring an open shower, private terrace with day-bed, mountain views, and eco-luxury comfort near Sariska Tiger Reserve.',
+    seoKeywords:
+      'Stone Villa With Private Sitout, Stone Villa Sariska, Little Affair Sariska villas, Private terrace villa Sariska, Luxury stay Sariska Tiger Reserve',
+    coverImage: '/landing/stay/stone-villa-private-sitout/1.webp',
     images: [
-      '/landing/stay/stone-villa-private-sitout/1.jpg',
-      '/landing/stay/stone-villa-private-sitout/2.jpg',
-      '/landing/stay/stone-villa-private-sitout/3.jpg',
-      '/landing/stay/stone-villa-private-sitout/4.jpg',
-      '/landing/stay/stone-villa-private-sitout/5.jpg',
-      '/landing/stay/stone-villa-private-sitout/6.jpg',
-      '/landing/stay/stone-villa-private-sitout/7.jpg'
+      '/landing/stay/stone-villa-private-sitout/1.webp',
+      '/landing/stay/stone-villa-private-sitout/2.webp',
+      '/landing/stay/stone-villa-private-sitout/3.webp',
+      '/landing/stay/stone-villa-private-sitout/4.webp',
+      '/landing/stay/stone-villa-private-sitout/5.webp',
+      '/landing/stay/stone-villa-private-sitout/6.webp',
+      '/landing/stay/stone-villa-private-sitout/7.webp'
     ],
     comfortAndEssentials: [
       'Comfortable king-size bed',
-      'Private Sit Out',
+      'Private Sitout',
       'Premium linen and pillows',
       'Air conditioning / heating',
       'Wardrobe or luggage storage',
@@ -116,20 +124,25 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
     ]
   },
   {
-    slug: 'stone-villa-with-plunge-pool',
-    title: 'Stone Villa With Plunge Pool',
-    subtitle: 'Along with Private Sit Out and Private Terrace',
-    coverImage: '/landing/stay/stone-villa-plunge-pool/3.jpg',
+    slug: 'stone-villa-with-private-pool',
+    title: 'Stone Villa With Private Pool',
+    subtitle: 'Along with Private Sitout and Private Terrace',
+    seoTitle: 'Stone Villa With Private Pool | Little Affair Sariska',
+    seoDescription:
+      'Experience the Stone Villa With Private Pool at Little Affair Sariska with a private sitout, private terrace, king-size bedroom, and tranquil wilderness views near Sariska Tiger Reserve.',
+    seoKeywords:
+      'Stone Villa With Private Pool, Private pool villa Sariska, Little Affair Sariska, Luxury pool resort Sariska, Sariska Tiger Reserve private pool villa',
+    coverImage: '/landing/stay/stone-villa-plunge-pool/3.webp',
     images: [
-      '/landing/stay/stone-villa-plunge-pool/3.jpg',
-      '/landing/stay/stone-villa-plunge-pool/1.jpg',
-      '/landing/stay/stone-villa-plunge-pool/2.jpg',
-      '/landing/stay/stone-villa-plunge-pool/4.jpg',
-      '/landing/stay/stone-villa-plunge-pool/5.jpg'
+      '/landing/stay/stone-villa-plunge-pool/3.webp',
+      '/landing/stay/stone-villa-plunge-pool/1.webp',
+      '/landing/stay/stone-villa-plunge-pool/2.webp',
+      '/landing/stay/stone-villa-plunge-pool/4.webp',
+      '/landing/stay/stone-villa-plunge-pool/5.webp'
     ],
     comfortAndEssentials: [
       'Comfortable king-size bed',
-      'Plunge Pool',
+      'Private Pool',
       'Premium linen and pillows',
       'Air conditioning / heating',
       'Wardrobe or luggage storage',
@@ -170,21 +183,26 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
     ]
   },
   {
-    slug: 'stone-cottage-with-plunge-pool',
-    title: 'Stone Cottage With Plunge Pool',
-    subtitle: 'Along with Sit Out',
-    coverImage: '/landing/stay/stone-cottage-plunge-pool/4.jpg',
+    slug: 'stone-cottage-with-private-pool',
+    title: 'Stone Cottage With Private Pool',
+    subtitle: 'Along with Private Sitout',
+    seoTitle: 'Stone Cottage With Private Pool | Little Affair Sariska',
+    seoDescription:
+      'Relax in a handcrafted Stone Cottage With Private Pool at Little Affair Sariska featuring a private sitout, mountain views, and eco-luxury amenities near Sariska Tiger Reserve.',
+    seoKeywords:
+      'Stone Cottage With Private Pool, Private pool cottage Sariska, Little Affair Sariska cottages, Luxury cottage near Sariska Tiger Reserve',
+    coverImage: '/landing/stay/stone-cottage-plunge-pool/4.webp',
     images: [
-      '/landing/stay/stone-cottage-plunge-pool/4.jpg',
-      '/landing/stay/stone-cottage-plunge-pool/1.jpg',
-      '/landing/stay/stone-cottage-plunge-pool/2.jpg',
-      '/landing/stay/stone-cottage-plunge-pool/3.jpg',
-      '/landing/stay/stone-cottage-plunge-pool/5.jpg',
-      '/landing/stay/stone-cottage-plunge-pool/6.jpg'
+      '/landing/stay/stone-cottage-plunge-pool/4.webp',
+      '/landing/stay/stone-cottage-plunge-pool/1.webp',
+      '/landing/stay/stone-cottage-plunge-pool/2.webp',
+      '/landing/stay/stone-cottage-plunge-pool/3.webp',
+      '/landing/stay/stone-cottage-plunge-pool/5.webp',
+      '/landing/stay/stone-cottage-plunge-pool/6.webp'
     ],
     comfortAndEssentials: [
       'Comfortable king-size bed',
-      'Plunge Pool',
+      'Private Pool',
       'Premium linen and pillows',
       'Air conditioning / heating',
       'Wardrobe or luggage storage',
@@ -224,17 +242,22 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
     ]
   },
   {
-    slug: 'stone-cottage',
-    title: 'Stone Cottage',
+    slug: 'stone-cottage-with-balcony',
+    title: 'Stone Cottage With Balcony',
     subtitle: 'Along with Private Balcony',
-    coverImage: '/landing/stay/stone-cottage/6.jpg',
+    seoTitle: 'Stone Cottage With Balcony | Little Affair Sariska',
+    seoDescription:
+      'Stay in our Stone Cottage With Balcony at Little Affair Sariska offering a private balcony, Aravalli mountain views, and peaceful wilderness comfort near Sariska Tiger Reserve.',
+    seoKeywords:
+      'Stone Cottage With Balcony, Balcony cottage Sariska, Little Affair Sariska stay, Eco-luxury cottage Alwar, Resort near Sariska Tiger Reserve',
+    coverImage: '/landing/stay/stone-cottage/6.webp',
     images: [
-      '/landing/stay/stone-cottage/6.jpg',
-      '/landing/stay/stone-cottage/1.jpg',
-      '/landing/stay/stone-cottage/2.jpg',
-      '/landing/stay/stone-cottage/3.jpg',
-      '/landing/stay/stone-cottage/4.jpg',
-      '/landing/stay/stone-cottage/5.jpg'
+      '/landing/stay/stone-cottage/6.webp',
+      '/landing/stay/stone-cottage/1.webp',
+      '/landing/stay/stone-cottage/2.webp',
+      '/landing/stay/stone-cottage/3.webp',
+      '/landing/stay/stone-cottage/4.webp',
+      '/landing/stay/stone-cottage/5.webp'
     ],
     comfortAndEssentials: [
       'Comfortable king-size bed',
@@ -280,16 +303,16 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
 ];
 
 const galleryImages = [
-  { src: '/stay/indoor/AM1_2243-HDR.jpg', category: 'indoor' },
-  { src: '/stay/indoor/AM1_2258-HDR.jpg', category: 'indoor' },
-  { src: '/stay/indoor/AM1_2288-HDR.jpg', category: 'indoor' },
-  { src: '/stay/indoor/IMG_7773.jpg', category: 'indoor' },
-  { src: '/stay/indoor/IMG_7774.jpg', category: 'indoor' },
-  { src: '/stay/indoor/IMG_7775.jpg', category: 'indoor' },
-  { src: '/stay/indoor/IMG_7776.jpg', category: 'indoor' },
-  { src: '/stay/indoor/IMG_7779.jpg', category: 'indoor' },
-  { src: '/stay/outdoor/IMG_7786.jpg', category: 'outdoor' },
-  { src: '/stay/outdoor/IMG_7787.jpg', category: 'outdoor' }
+  { src: '/stay/indoor/AM1_2243-HDR.webp', category: 'indoor' },
+  { src: '/stay/indoor/AM1_2258-HDR.webp', category: 'indoor' },
+  { src: '/stay/indoor/AM1_2288-HDR.webp', category: 'indoor' },
+  { src: '/stay/indoor/IMG_7773.webp', category: 'indoor' },
+  { src: '/stay/indoor/IMG_7774.webp', category: 'indoor' },
+  { src: '/stay/indoor/IMG_7775.webp', category: 'indoor' },
+  { src: '/stay/indoor/IMG_7776.webp', category: 'indoor' },
+  { src: '/stay/indoor/IMG_7779.webp', category: 'indoor' },
+  { src: '/stay/outdoor/IMG_7786.webp', category: 'outdoor' },
+  { src: '/stay/outdoor/IMG_7787.webp', category: 'outdoor' }
 ];
 
 export function Stay() {
@@ -298,12 +321,7 @@ export function Stay() {
   const [selectedImg, setSelectedImg] = useState<number | null>(null);
 
   // Match category slug if user arrived from "Explore Villa" on a specific room category
-  const activeCategory = ROOM_CATEGORIES.find(
-    (cat) =>
-      cat.slug === categorySlug ||
-      (categorySlug === 'stone-cottage-with-plunger-pool' &&
-        cat.slug === 'stone-cottage-with-plunge-pool')
-  );
+  const activeCategory = ROOM_CATEGORIES.find((cat) => cat.slug === categorySlug);
 
   const lightboxList = activeCategory
     ? activeCategory.images
@@ -333,17 +351,25 @@ export function Stay() {
       <SEO
         title={
           activeCategory
-            ? `${activeCategory.title} | Stay at Little Affair Sariska`
+            ? activeCategory.seoTitle
             : 'Luxury Stone Villas & Accommodation | Little Affair Sariska'
         }
         description={
           activeCategory
-            ? `${activeCategory.title} - ${activeCategory.subtitle} at Little Affair Sariska.`
-            : 'Stay in eco-luxurious stone villas and cottages at Little Affair Sariska. Built with locally sourced stone, private verandas, plunge pools, and wilderness views.'
+            ? activeCategory.seoDescription
+            : 'Stay in eco-luxurious stone villas and cottages at Little Affair Sariska. Built with locally sourced stone, private verandas, private pools, and wilderness views.'
         }
         path={activeCategory ? `/stay/${activeCategory.slug}` : '/stay'}
-        keywords="Stone Villas Sariska, Sariska resort stay, Luxury accommodation Sariska, Sariska Tiger Reserve villas, Eco luxury rooms Rajasthan"
-        ogImage="https://www.littleaffairsariska.com/stay/indoor/AM1_2243-HDR.jpg"
+        keywords={
+          activeCategory
+            ? activeCategory.seoKeywords
+            : 'Stone Villas Sariska, Sariska resort stay, Luxury accommodation Sariska, Sariska Tiger Reserve villas, Eco luxury rooms Rajasthan'
+        }
+        ogImage={
+          activeCategory
+            ? `https://www.littleaffairsariska.com${activeCategory.coverImage}`
+            : 'https://www.littleaffairsariska.com/stay/indoor/AM1_2243-HDR.webp'
+        }
       />
 
       {/* Category Switcher Pills so user can easily view any of the 4 categories */}
@@ -648,7 +674,7 @@ export function Stay() {
               <div className="flex flex-col md:flex-row gap-16 items-center mb-32">
                 <FadeIn direction="right" className="flex-1">
                   <img
-                    src="/stay/open-shower.jpg"
+                    src="/stay/open-shower.webp"
                     alt="Open Shower"
                     className="rounded-[3rem] shadow-2xl object-cover w-full h-[500px]"
                   />
@@ -666,7 +692,7 @@ export function Stay() {
               <div className="flex flex-col md:flex-row-reverse gap-16 items-center">
                 <FadeIn direction="left" className="flex-1">
                   <img
-                    src="/stay/private-villas.jpg"
+                    src="/stay/private-villas.webp"
                     alt="Private Villas"
                     className="rounded-[3rem] shadow-2xl object-cover w-full h-[500px]"
                   />

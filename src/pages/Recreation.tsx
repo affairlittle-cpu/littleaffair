@@ -111,12 +111,12 @@ export function Recreation() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              '/recreation/AM1_2062-HDR.jpg',
-              '/recreation/AM1_2229.jpg',
-              '/recreation/AM1_2302-HDR.jpg',
-              '/recreation/AM1_2312-HDR.jpg',
-              '/recreation/AM1_2326-HDR.jpg',
-              '/recreation/AM1_2332-HDR.jpg'
+              '/recreation/AM1_2062-HDR.webp',
+              '/recreation/AM1_2229.webp',
+              '/recreation/AM1_2302-HDR.webp',
+              '/recreation/AM1_2312-HDR.webp',
+              '/recreation/AM1_2326-HDR.webp',
+              '/recreation/AM1_2332-HDR.webp'
             ].map((src, index) => (
               <FadeIn key={index} delay={index * 0.1} className="relative group aspect-[4/3] overflow-hidden rounded-3xl bg-gray-100 shadow-lg">
                 <img 

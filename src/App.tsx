@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -44,8 +44,16 @@ export default function App() {
             <Route path="/landing-page" element={<LandingPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/stay" element={<Stay />} />
+            <Route path="/stay/stone-villa-with-private-sit-out" element={<Navigate to="/stay/stone-villa-with-private-sitout" replace />} />
+            <Route path="/stay/stone-villa-with-plunge-pool" element={<Navigate to="/stay/stone-villa-with-private-pool" replace />} />
+            <Route path="/stay/stone-cottage-with-plunge-pool" element={<Navigate to="/stay/stone-cottage-with-private-pool" replace />} />
+            <Route path="/stay/stone-cottage-with-plunger-pool" element={<Navigate to="/stay/stone-cottage-with-private-pool" replace />} />
+            <Route path="/stay/stone-cottage" element={<Navigate to="/stay/stone-cottage-with-balcony" replace />} />
             <Route path="/stay/:categorySlug" element={<Stay />} />
             <Route path="/experiences" element={<Experiences />} />
+            <Route path="/experiences/special-setup" element={<Navigate to="/experiences/special-celebration-setup" replace />} />
+            <Route path="/experiences/nature-village-walk" element={<Navigate to="/experiences/nature-and-village-walk" replace />} />
+            <Route path="/experiences/sariska-tiger-safari" element={<Navigate to="/experiences/sariska-jungle-safari" replace />} />
             <Route path="/experiences/:id" element={<ExperienceDetails />} />
             <Route path="/places" element={<Places />} />
             <Route path="/weather" element={<Weather />} />

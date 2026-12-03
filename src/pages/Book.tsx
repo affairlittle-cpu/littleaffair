@@ -306,15 +306,15 @@ export function Book() {
 
                 {/* Experiences */}
                 <div>
-                  <h3 className="text-2xl font-serif text-gray-900 mb-6 border-b pb-4">Select Your Adventures</h3>
+                  <h3 className="text-2xl font-serif text-gray-900 mb-6 border-b pb-4">Select Your Experiences</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {[
-                      "High tea by the Boulders",
-                      "High tea by the Lake",
-                      "Bush/Farm Dinner",
-                      "Special Setup",
-                      "Nature/Village Walk",
-                      "Sariska Jungle Safari"
+                      "Sariska Jungle Safari",
+                      "High Tea by the Boulders",
+                      "High Tea by the Lake",
+                      "Special Celebration Setup",
+                      "Nature and Village Walk",
+                      "Camel Ride"
                     ].map((adv, idx) => (
                       <label key={idx} className="flex items-start gap-3 cursor-pointer group bg-[#f8f5f0] p-4 rounded-xl hover:bg-accent/5 transition-colors">
                         <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border-2 border-gray-300 group-hover:border-accent transition-colors shrink-0">
